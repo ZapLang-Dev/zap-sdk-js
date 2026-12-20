@@ -134,6 +134,20 @@ export class ZapClient {
     return { code, payload, stdout, stderr };
   }
 
+  /** Generic JSON-envelope command (test/build/...): payload null on legacy text. */
+  async jsonCommand(args, opts) {
+    const { code, stdout, stderr } = await this.runRaw(args, opts);
+    let payload = null;
+    try { payload = JSON.parse(stdout); } catch { /* legacy text output */ }
+    return { code, payload, stdout, stderr };
+  }
+  async test(path = ".", opts) { return this.jsonCommand(["test", "--json", path], opts); }
+  async build(path = ".", opts) { return this.jsonCommand(["build", "--json", path], opts); }
+  async init(name, opts) { return this.runRaw(["init", name], opts); }
+  async add(pkg, opts) { return this.runRaw(["add", pkg], opts); }
+  async remove(pkg, opts) { return this.runRaw(["remove", pkg], opts); }
+  async clean(path = ".", opts) { return this.runRaw(["clean", path], opts); }
+
   async version(opts) {
     const { code, stdout, stderr } = await this.runRaw(["--version"], opts);
     if (code !== 0) throw new ZapCliError("zap --version failed", { code, stdout, stderr });
