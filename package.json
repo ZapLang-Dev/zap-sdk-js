@@ -1,0 +1,41 @@
+{
+  "description": "JavaScript SDK + AI-agent tool SDK for the Zap programming language CLI: check (JSON diagnostics), run, test, build, fmt, lint, doctor, deny-by-default tools with audit log.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "default": "./src/index.js",
+      "types": "./src/index.d.ts"
+    },
+    "./agent": {
+      "default": "./src/agent.js",
+      "types": "./src/agent.d.ts"
+    }
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "homepage": "https://github.com/ZapLang-Dev/ZAP-Docs",
+  "keywords": [
+    "zap",
+    "zaplang",
+    "sdk",
+    "cli",
+    "diagnostics"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "name": "@zaplang/sdk",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZapLang-Dev/zap-sdk-js"
+  },
+  "scripts": {
+    "test": "node --test test/sdk.test.js test/agent.test.js"
+  },
+  "type": "module",
+  "types": "src/index.d.ts",
+  "version": "0.2.0"
+}
