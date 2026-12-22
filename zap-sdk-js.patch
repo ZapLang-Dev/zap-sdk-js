@@ -1,0 +1,406 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index f433429..0a7510a 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,8 @@
+ # Changelog
+ 
++> **Rename note (2026-12-22):** Zap was renamed to **Zepa** (`.zp` extension unchanged). Entries below are historical and keep the old name.
++
++
+ ## 0.2.0
+ - AI-agent ToolRegistry (`@zaplang/sdk/agent`): deny-by-default grants, schema errors, timeout/retry, audit v1, replay.
+ - Client: test/build/init/add/remove/clean + jsonCommand.
+diff --git a/README.md b/README.md
+index 3ce6bd8..efba200 100644
+--- a/README.md
++++ b/README.md
+@@ -1,13 +1,13 @@
+-# @zaplang/sdk — JavaScript SDK for Zap
++# @zepalang/sdk — JavaScript SDK for Zepa
+ 
+ Zero-dependency Node (>=18) SDK for the
+-[Zap](https://github.com/ZapLang-Dev/ZAP-Docs) programming language:
++[Zepa](https://github.com/ZepaLang-Dev/Zepa-Docs) programming language:
+ CLI client with structured JSON diagnostics + AI-agent tool SDK.
+ 
+ Status: v0.2.0 scaffold, not yet published to a registry (name/scope
+-ownership is owner-gated). Requires a `zap` binary on PATH; native
++ownership is owner-gated). Requires a `zepa` binary on PATH; native
+ binary assets for v2.11.19 were still being finalized when this was
+-written, so build-from-source may be needed. Zap B4 acceptance contract
++written, so build-from-source may be needed. Zepa B4 acceptance contract
+ is certified; `self_hosted=false` (shipped CLI is the Rust reference).
+ The AI-agent registry governs calls made through it only — it is not
+ an OS sandbox; native `[permissions]` enforcement is a later increment.
+@@ -15,34 +15,34 @@ an OS sandbox; native `[permissions]` enforcement is a later increment.
+ ## Install (after publish)
+ 
+ ```bash
+-npm install @zaplang/sdk
++npm install @zepalang/sdk
+ ```
+ 
+ ## CLI client
+ 
+ ```js
+-import { ZapClient } from "@zaplang/sdk";
+-const zap = new ZapClient(); // or { binary: "/path/to/zap", timeoutMs: 30000 }
+-const result = await zap.check("./my-api");
++import { ZepaClient } from "@zepalang/sdk";
++const zepa = new ZepaClient(); // or { binary: "/path/to/zepa", timeoutMs: 30000 }
++const result = await zepa.check("./my-api");
+ if (!result.ok) for (const d of result.diagnostics)
+   console.log(`${d.file}:${d.line}:${d.column} ${d.code} ${d.message}`);
+-await zap.run("main.zp", ["--port", "8080"]);
+-await zap.test("."); await zap.build(".");
+-await zap.fmt("main.zp", { check: true });
+-await zap.lint("main.zp"); await zap.doctor("."); await zap.version();
++await zepa.run("main.zp", ["--port", "8080"]);
++await zepa.test("."); await zepa.build(".");
++await zepa.fmt("main.zp", { check: true });
++await zepa.lint("main.zp"); await zepa.doctor("."); await zepa.version();
+ ```
+ 
+ | Method | CLI | Result |
+ |---|---|---|
+-| check(path) | `zap check --json <path>` | parsed diagnostics (schema v1 + legacy), exit 1 = data, exit 2 = error |
+-| run(file, args) | `zap run <file> [args]` | raw code/stdout/stderr |
+-| test(path) / build(path) | `zap test/build --json <path>` | JSON envelope when present, else raw |
+-| fmt(file, check) | `zap fmt [--check] --json <file>` | changed flag on check |
+-| lint(file) / doctor(dir) | `zap lint/doctor --json` | JSON envelope when present |
++| check(path) | `zepa check --json <path>` | parsed diagnostics (schema v1 + legacy), exit 1 = data, exit 2 = error |
++| run(file, args) | `zepa run <file> [args]` | raw code/stdout/stderr |
++| test(path) / build(path) | `zepa test/build --json <path>` | JSON envelope when present, else raw |
++| fmt(file, check) | `zepa fmt [--check] --json <file>` | changed flag on check |
++| lint(file) / doctor(dir) | `zepa lint/doctor --json` | JSON envelope when present |
+ | init/add/remove/clean | same-named CLI commands | raw result |
+-| version() | `zap --version` | trimmed string |
++| version() | `zepa --version` | trimmed string |
+ 
+-Exit contract: 0 ok / 1 diagnostics / 2 usage (`ZapCliError`).
++Exit contract: 0 ok / 1 diagnostics / 2 usage (`ZepaCliError`).
+ No shell, timeout (default 30s), output cap (default 8 MiB).
+ TypeScript types included.
+ 
+@@ -63,7 +63,7 @@ Deny-by-default tool registry, same contract in every language:
+ - `replay()` returns the audit sequence for deterministic review.
+ 
+ ```js
+-import { ToolRegistry } from "@zaplang/sdk/agent";
++import { ToolRegistry } from "@zepalang/sdk/agent";
+ const tools = new ToolRegistry({ grants: ["fs.read:./data", "pure:"] });
+ tools.define({ name: "read_note", inputSchema: { path: "string" },
+   permission: "fs.read", handler: ({ path }) => ({ path }) });
+diff --git a/docs/API.md b/docs/API.md
+index abb370b..123e52e 100644
+--- a/docs/API.md
++++ b/docs/API.md
+@@ -1,15 +1,15 @@
+-# @zaplang/sdk API
++# @zepalang/sdk API
+ 
+ | Method | CLI | Result |
+ |---|---|---|
+-| check(path) | `zap check --json <path>` | parsed diagnostics (schema v1 + legacy), exit 1 = data, exit 2 = error |
+-| run(file, args) | `zap run <file> [args]` | raw code/stdout/stderr |
+-| test(path) / build(path) | `zap test/build --json <path>` | JSON envelope when present, else raw |
+-| fmt(file, check) | `zap fmt [--check] --json <file>` | changed flag on check |
+-| lint(file) / doctor(dir) | `zap lint/doctor --json` | JSON envelope when present |
++| check(path) | `zepa check --json <path>` | parsed diagnostics (schema v1 + legacy), exit 1 = data, exit 2 = error |
++| run(file, args) | `zepa run <file> [args]` | raw code/stdout/stderr |
++| test(path) / build(path) | `zepa test/build --json <path>` | JSON envelope when present, else raw |
++| fmt(file, check) | `zepa fmt [--check] --json <file>` | changed flag on check |
++| lint(file) / doctor(dir) | `zepa lint/doctor --json` | JSON envelope when present |
+ | init/add/remove/clean | same-named CLI commands | raw result |
+-| version() | `zap --version` | trimmed string |
++| version() | `zepa --version` | trimmed string |
+ 
+ `parseCheckJson(text)` normalizes legacy flattened and schema-v1
+-payloads. `ZapCliError` carries `code`, `diagnostics`, `stdout`,
++payloads. `ZepaCliError` carries `code`, `diagnostics`, `stdout`,
+ `stderr`. `runRaw(args)` is the escape hatch for new CLI commands.
+diff --git a/examples/check.mjs b/examples/check.mjs
+index 1edf68d..24e7b9a 100644
+--- a/examples/check.mjs
++++ b/examples/check.mjs
+@@ -1,8 +1,8 @@
+ // node examples/check.mjs [project-dir]
+-import { ZapClient } from "../src/index.js";
+-const zap = new ZapClient(); // binary from PATH; pass {binary} to override
+-console.log(await zap.version());
+-const result = await zap.check(process.argv[2] ?? ".");
++import { ZepaClient } from "../src/index.js";
++const zepa = new ZepaClient(); // binary from PATH; pass {binary} to override
++console.log(await zepa.version());
++const result = await zepa.check(process.argv[2] ?? ".");
+ if (result.ok) console.log("ok:", result.project);
+ else for (const d of result.diagnostics) console.log(`${d.file}:${d.line}:${d.column} ${d.code} ${d.message}`);
+ process.exit(result.ok ? 0 : 1);
+diff --git a/package.json b/package.json
+index 43d5272..c2e9c09 100644
+--- a/package.json
++++ b/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "description": "JavaScript SDK + AI-agent tool SDK for the Zap programming language CLI: check (JSON diagnostics), run, test, build, fmt, lint, doctor, deny-by-default tools with audit log.",
++  "description": "JavaScript SDK + AI-agent tool SDK for the Zepa programming language CLI: check (JSON diagnostics), run, test, build, fmt, lint, doctor, deny-by-default tools with audit log.",
+   "engines": {
+     "node": ">=18"
+   },
+@@ -17,20 +17,20 @@
+     "src",
+     "README.md"
+   ],
+-  "homepage": "https://github.com/ZapLang-Dev/ZAP-Docs",
++  "homepage": "https://github.com/ZepaLang-Dev/Zepa-Docs",
+   "keywords": [
+-    "zap",
+-    "zaplang",
++    "zepa",
++    "zepalang",
+     "sdk",
+     "cli",
+     "diagnostics"
+   ],
+   "license": "MIT",
+   "main": "src/index.js",
+-  "name": "@zaplang/sdk",
++  "name": "@zepalang/sdk",
+   "repository": {
+     "type": "git",
+-    "url": "https://github.com/ZapLang-Dev/zap-sdk-js"
++    "url": "https://github.com/ZepaLang-Dev/zepa-sdk-js"
+   },
+   "scripts": {
+     "test": "node --test test/sdk.test.js test/agent.test.js"
+diff --git a/src/agent.js b/src/agent.js
+index b858594..d4a9940 100644
+--- a/src/agent.js
++++ b/src/agent.js
+@@ -1,8 +1,8 @@
+-// @zaplang/sdk/agent — AI-agent tool contract, deny-by-default
++// @zepalang/sdk/agent — AI-agent tool contract, deny-by-default
+ // permissions, structured schema errors, audit log (schema v1).
+ // Reference implementation in the host language: it governs calls made
+ // THROUGH this registry only. It is not an OS sandbox; native runtime
+-// enforcement of [permissions] in zap.toml is a separate increment.
++// enforcement of [permissions] in zepa.toml is a separate increment.
+ import { createHash } from "node:crypto";
+ 
+ export function sha256(value) {
+diff --git a/src/index.d.ts b/src/index.d.ts
+index 114944b..9651ca8 100644
+--- a/src/index.d.ts
++++ b/src/index.d.ts
+@@ -1,4 +1,4 @@
+-export interface ZapDiagnostic {
++export interface ZepaDiagnostic {
+   code: string | null;
+   kind: string | null;
+   severity: string;
+@@ -14,18 +14,18 @@ export interface CheckResult {
+   schema: string | null;
+   schemaVersion: number | null;
+   project: string | null;
+-  diagnostics: ZapDiagnostic[];
++  diagnostics: ZepaDiagnostic[];
+   exitCode?: number;
+ }
+ export interface RawResult { code: number; stdout: string; stderr: string }
+-export class ZapCliError extends Error {
++export class ZepaCliError extends Error {
+   code: number | null;
+-  diagnostics: ZapDiagnostic[];
++  diagnostics: ZepaDiagnostic[];
+   stdout: string;
+   stderr: string;
+ }
+ export function parseCheckJson(text: string): CheckResult;
+-export class ZapClient {
++export class ZepaClient {
+   constructor(opts?: { binary?: string; timeoutMs?: number; maxOutputBytes?: number; cwd?: string });
+   runRaw(args: string[], opts?: { cwd?: string }): Promise<RawResult>;
+   check(path?: string, opts?: { cwd?: string }): Promise<CheckResult>;
+@@ -42,4 +42,4 @@ export class ZapClient {
+   clean(path?: string, opts?: { cwd?: string }): Promise<RawResult>;
+   version(opts?: { cwd?: string }): Promise<string>;
+ }
+-export default ZapClient;
++export default ZepaClient;
+diff --git a/src/index.js b/src/index.js
+index d73d849..730c208 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -1,13 +1,13 @@
+-// @zaplang/sdk — zero-dependency wrapper around the zap CLI.
++// @zepalang/sdk — zero-dependency wrapper around the zepa CLI.
+ // Parses both legacy `check --json` (flattened diagnostic) and schema v1
+-// ({schema:"zap.check", schema_version:1, diagnostics[]}). No shell,
+-// timeout + output caps, structured errors. Requires a zap binary.
++// ({schema:"zepa.check", schema_version:1, diagnostics[]}). No shell,
++// timeout + output caps, structured errors. Requires a zepa binary.
+ import { spawn } from "node:child_process";
+ 
+-export class ZapCliError extends Error {
++export class ZepaCliError extends Error {
+   constructor(message, { code = null, diagnostics = [], stdout = "", stderr = "" } = {}) {
+     super(message);
+-    this.name = "ZapCliError";
++    this.name = "ZepaCliError";
+     this.code = code; // process exit code (0 ok / 1 diagnostics / 2 usage)
+     this.diagnostics = diagnostics;
+     this.stdout = stdout;
+@@ -20,7 +20,7 @@ export function parseCheckJson(text) {
+   try {
+     payload = JSON.parse(text);
+   } catch {
+-    throw new ZapCliError("zap check --json did not return JSON", { stdout: text });
++    throw new ZepaCliError("zepa check --json did not return JSON", { stdout: text });
+   }
+   if (Array.isArray(payload.diagnostics)) {
+     return {
+@@ -54,8 +54,8 @@ export function parseCheckJson(text) {
+   };
+ }
+ 
+-export class ZapClient {
+-  constructor({ binary = "zap", timeoutMs = 30000, maxOutputBytes = 8 * 1024 * 1024, cwd } = {}) {
++export class ZepaClient {
++  constructor({ binary = "zepa", timeoutMs = 30000, maxOutputBytes = 8 * 1024 * 1024, cwd } = {}) {
+     this.binary = binary;
+     this.timeoutMs = timeoutMs;
+     this.maxOutputBytes = maxOutputBytes;
+@@ -70,14 +70,14 @@ export class ZapClient {
+       let size = 0;
+       const timer = setTimeout(() => {
+         child.kill("SIGKILL");
+-        reject(new ZapCliError(`zap ${args[0]} timed out after ${this.timeoutMs}ms`));
++        reject(new ZepaCliError(`zepa ${args[0]} timed out after ${this.timeoutMs}ms`));
+       }, this.timeoutMs);
+       const onData = (buf, isErr) => {
+         size += buf.length;
+         if (size > this.maxOutputBytes) {
+           clearTimeout(timer);
+           child.kill("SIGKILL");
+-          reject(new ZapCliError(`zap ${args[0]} output exceeded ${this.maxOutputBytes} bytes`));
++          reject(new ZepaCliError(`zepa ${args[0]} output exceeded ${this.maxOutputBytes} bytes`));
+           return;
+         }
+         if (isErr) stderr += buf.toString();
+@@ -87,7 +87,7 @@ export class ZapClient {
+       child.stderr.on("data", (b) => onData(b, true));
+       child.on("error", (err) => {
+         clearTimeout(timer);
+-        reject(new ZapCliError(`cannot start zap binary '${this.binary}': ${err.message}`));
++        reject(new ZepaCliError(`cannot start zepa binary '${this.binary}': ${err.message}`));
+       });
+       child.on("close", (code) => {
+         clearTimeout(timer);
+@@ -96,28 +96,28 @@ export class ZapClient {
+     });
+   }
+ 
+-  /** zap check --json <path> -> {ok, schema, schemaVersion, project, diagnostics[]} */
++  /** zepa check --json <path> -> {ok, schema, schemaVersion, project, diagnostics[]} */
+   async check(path = ".", opts) {
+     const { code, stdout, stderr } = await this.runRaw(["check", "--json", path], opts);
+-    if (code === 2) throw new ZapCliError("zap check usage error", { code, stdout, stderr });
++    if (code === 2) throw new ZepaCliError("zepa check usage error", { code, stdout, stderr });
+     const result = parseCheckJson(stdout);
+     result.exitCode = code;
+     return result;
+   }
+ 
+-  /** zap run <file> [args...] -> {code, stdout, stderr} (nonzero is data, not throw) */
++  /** zepa run <file> [args...] -> {code, stdout, stderr} (nonzero is data, not throw) */
+   async run(file, args = [], opts) {
+     return this.runRaw(["run", file, ...args], opts);
+   }
+ 
+-  /** zap fmt [--check] [--json] <file> */
++  /** zepa fmt [--check] [--json] <file> */
+   async fmt(file, { check = false } = {}, opts) {
+     const args = ["fmt", ...(check ? ["--check"] : []), "--json", file];
+     const { code, stdout, stderr } = await this.runRaw(args, opts);
+     return { code, changed: code === 1 && check, stdout, stderr };
+   }
+ 
+-  /** zap lint --json <file> -> parsed envelope when JSON, else raw */
++  /** zepa lint --json <file> -> parsed envelope when JSON, else raw */
+   async lint(file, opts) {
+     const { code, stdout, stderr } = await this.runRaw(["lint", "--json", file], opts);
+     let payload = null;
+@@ -125,7 +125,7 @@ export class ZapClient {
+     return { code, payload, stdout, stderr };
+   }
+ 
+-  /** zap doctor --json [dir] */
++  /** zepa doctor --json [dir] */
+   async doctor(dir, opts) {
+     const args = ["doctor", "--json", ...(dir ? [dir] : [])];
+     const { code, stdout, stderr } = await this.runRaw(args, opts);
+@@ -150,9 +150,9 @@ export class ZapClient {
+ 
+   async version(opts) {
+     const { code, stdout, stderr } = await this.runRaw(["--version"], opts);
+-    if (code !== 0) throw new ZapCliError("zap --version failed", { code, stdout, stderr });
++    if (code !== 0) throw new ZepaCliError("zepa --version failed", { code, stdout, stderr });
+     return stdout.trim();
+   }
+ }
+ 
+-export default ZapClient;
++export default ZepaClient;
+diff --git a/test/sdk.test.js b/test/sdk.test.js
+index 5d15067..dcef957 100644
+--- a/test/sdk.test.js
++++ b/test/sdk.test.js
+@@ -1,10 +1,10 @@
+ import { test } from "node:test";
+ import assert from "node:assert";
+ import { fileURLToPath } from "node:url";
+-import { ZapClient, ZapCliError, parseCheckJson } from "../src/index.js";
++import { ZepaClient, ZepaCliError, parseCheckJson } from "../src/index.js";
+ 
+-const fake = fileURLToPath(new URL("./fake-zap.mjs", import.meta.url));
+-const client = new ZapClient({ binary: fake });
++const fake = fileURLToPath(new URL("./fake-zepa.mjs", import.meta.url));
++const client = new ZepaClient({ binary: fake });
+ 
+ test("check ok schema v1", async () => {
+   const r = await client.check("good");
+@@ -15,7 +15,7 @@ test("check ok schema v1", async () => {
+ test("check failure diagnostics", async () => {
+   const r = await client.check("bad");
+   assert.strictEqual(r.ok, false);
+-  assert.strictEqual(r.diagnostics[0].code, "ZAP-TYPE-001");
++  assert.strictEqual(r.diagnostics[0].code, "ZEPA-TYPE-001");
+   assert.strictEqual(r.exitCode, 1);
+ });
+ test("legacy flattened payload normalized", async () => {
+@@ -24,19 +24,19 @@ test("legacy flattened payload normalized", async () => {
+   assert.strictEqual(r.diagnostics[0].line, 2);
+ });
+ test("usage exit 2 throws", async () => {
+-  await assert.rejects(() => client.check("usage"), ZapCliError);
++  await assert.rejects(() => client.check("usage"), ZepaCliError);
+ });
+ test("run + version + doctor", async () => {
+-  assert.match((await client.run("main.zp")).stdout, /hello from zap/);
+-  assert.strictEqual(await client.version(), "zap 2.11.19");
++  assert.match((await client.run("main.zp")).stdout, /hello from zepa/);
++  assert.strictEqual(await client.version(), "zepa 2.11.19");
+   assert.strictEqual((await client.doctor()).payload.ok, true);
+ });
+ test("parseCheckJson rejects non-JSON", () => {
+-  assert.throws(() => parseCheckJson("nope"), ZapCliError);
++  assert.throws(() => parseCheckJson("nope"), ZepaCliError);
+ });
+ test("test/build/init/add/remove/clean/fmt/lint", async () => {
+   assert.strictEqual((await client.test(".")).payload.ok, true);
+-  assert.strictEqual((await client.build(".")).payload.schema, "zap.build");
++  assert.strictEqual((await client.build(".")).payload.schema, "zepa.build");
+   assert.match((await client.init("demo")).stdout, /init ok/);
+   assert.match((await client.add("pkg")).stdout, /add ok/);
+   assert.match((await client.remove("pkg")).stdout, /remove ok/);
