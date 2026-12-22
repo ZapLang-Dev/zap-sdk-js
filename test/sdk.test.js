@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert";
 import { fileURLToPath } from "node:url";
-import { ZapClient, ZapCliError, parseCheckJson } from "../src/index.js";
+import { ZepaClient, ZepaCliError, parseCheckJson } from "../src/index.js";
 
-const fake = fileURLToPath(new URL("./fake-zap.mjs", import.meta.url));
-const client = new ZapClient({ binary: fake });
+const fake = fileURLToPath(new URL("./fake-zepa.mjs", import.meta.url));
+const client = new ZepaClient({ binary: fake });
 
 test("check ok schema v1", async () => {
   const r = await client.check("good");
@@ -15,7 +15,7 @@ test("check ok schema v1", async () => {
 test("check failure diagnostics", async () => {
   const r = await client.check("bad");
   assert.strictEqual(r.ok, false);
-  assert.strictEqual(r.diagnostics[0].code, "ZAP-TYPE-001");
+  assert.strictEqual(r.diagnostics[0].code, "ZEPA-TYPE-001");
   assert.strictEqual(r.exitCode, 1);
 });
 test("legacy flattened payload normalized", async () => {
@@ -24,19 +24,19 @@ test("legacy flattened payload normalized", async () => {
   assert.strictEqual(r.diagnostics[0].line, 2);
 });
 test("usage exit 2 throws", async () => {
-  await assert.rejects(() => client.check("usage"), ZapCliError);
+  await assert.rejects(() => client.check("usage"), ZepaCliError);
 });
 test("run + version + doctor", async () => {
-  assert.match((await client.run("main.zp")).stdout, /hello from zap/);
-  assert.strictEqual(await client.version(), "zap 2.11.19");
+  assert.match((await client.run("main.zp")).stdout, /hello from zepa/);
+  assert.strictEqual(await client.version(), "zepa 2.11.19");
   assert.strictEqual((await client.doctor()).payload.ok, true);
 });
 test("parseCheckJson rejects non-JSON", () => {
-  assert.throws(() => parseCheckJson("nope"), ZapCliError);
+  assert.throws(() => parseCheckJson("nope"), ZepaCliError);
 });
 test("test/build/init/add/remove/clean/fmt/lint", async () => {
   assert.strictEqual((await client.test(".")).payload.ok, true);
-  assert.strictEqual((await client.build(".")).payload.schema, "zap.build");
+  assert.strictEqual((await client.build(".")).payload.schema, "zepa.build");
   assert.match((await client.init("demo")).stdout, /init ok/);
   assert.match((await client.add("pkg")).stdout, /add ok/);
   assert.match((await client.remove("pkg")).stdout, /remove ok/);

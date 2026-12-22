@@ -1,5 +1,5 @@
 {
-  "description": "JavaScript SDK + AI-agent tool SDK for the Zap programming language CLI: check (JSON diagnostics), run, test, build, fmt, lint, doctor, deny-by-default tools with audit log.",
+  "description": "JavaScript SDK + AI-agent tool SDK for the Zepa programming language CLI: check (JSON diagnostics), run, test, build, fmt, lint, doctor, deny-by-default tools with audit log.",
   "engines": {
     "node": ">=18"
   },
@@ -17,20 +17,20 @@
     "src",
     "README.md"
   ],
-  "homepage": "https://github.com/ZapLang-Dev/ZAP-Docs",
+  "homepage": "https://github.com/ZepaLang-Dev/Zepa-Docs",
   "keywords": [
-    "zap",
-    "zaplang",
+    "zepa",
+    "zepalang",
     "sdk",
     "cli",
     "diagnostics"
   ],
   "license": "MIT",
   "main": "src/index.js",
-  "name": "@zaplang/sdk",
+  "name": "@zepalang/sdk",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ZapLang-Dev/zap-sdk-js"
+    "url": "https://github.com/ZepaLang-Dev/zepa-sdk-js"
   },
   "scripts": {
     "test": "node --test test/sdk.test.js test/agent.test.js"

@@ -1,4 +1,4 @@
-export interface ZapDiagnostic {
+export interface ZepaDiagnostic {
   code: string | null;
   kind: string | null;
   severity: string;
@@ -14,18 +14,18 @@ export interface CheckResult {
   schema: string | null;
   schemaVersion: number | null;
   project: string | null;
-  diagnostics: ZapDiagnostic[];
+  diagnostics: ZepaDiagnostic[];
   exitCode?: number;
 }
 export interface RawResult { code: number; stdout: string; stderr: string }
-export class ZapCliError extends Error {
+export class ZepaCliError extends Error {
   code: number | null;
-  diagnostics: ZapDiagnostic[];
+  diagnostics: ZepaDiagnostic[];
   stdout: string;
   stderr: string;
 }
 export function parseCheckJson(text: string): CheckResult;
-export class ZapClient {
+export class ZepaClient {
   constructor(opts?: { binary?: string; timeoutMs?: number; maxOutputBytes?: number; cwd?: string });
   runRaw(args: string[], opts?: { cwd?: string }): Promise<RawResult>;
   check(path?: string, opts?: { cwd?: string }): Promise<CheckResult>;
@@ -42,4 +42,4 @@ export class ZapClient {
   clean(path?: string, opts?: { cwd?: string }): Promise<RawResult>;
   version(opts?: { cwd?: string }): Promise<string>;
 }
-export default ZapClient;
+export default ZepaClient;

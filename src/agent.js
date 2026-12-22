@@ -1,8 +1,8 @@
-// @zaplang/sdk/agent — AI-agent tool contract, deny-by-default
+// @zepalang/sdk/agent — AI-agent tool contract, deny-by-default
 // permissions, structured schema errors, audit log (schema v1).
 // Reference implementation in the host language: it governs calls made
 // THROUGH this registry only. It is not an OS sandbox; native runtime
-// enforcement of [permissions] in zap.toml is a separate increment.
+// enforcement of [permissions] in zepa.toml is a separate increment.
 import { createHash } from "node:crypto";
 
 export function sha256(value) {
