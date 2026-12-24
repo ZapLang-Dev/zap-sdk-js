@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { ZepaClient, ZepaCliError, parseCheckJson } from "../src/index.js";
 
 const fake = fileURLToPath(new URL("./fake-zepa.mjs", import.meta.url));
-const client = new ZepaClient({ binary: fake });
+// Invoke fake via Node itself: web upload / git may drop its exec bit + shebang reliance.
+const client = new ZepaClient({ binary: process.execPath, binaryArgs: [fake] });
 
 test("check ok schema v1", async () => {
   const r = await client.check("good");
