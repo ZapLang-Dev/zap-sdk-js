@@ -1,18 +1,19 @@
 # @zepalang/sdk — JavaScript SDK for Zepa
 
 Zero-dependency Node (>=18) SDK for the
-[Zepa](https://github.com/ZepaLang-Dev/Zepa-Docs) programming language:
+[Zepa](https://zepalang-dev.github.io/Zepa-Docs/) programming language:
 CLI client with structured JSON diagnostics + AI-agent tool SDK.
 
-Status: v0.2.0 scaffold, not yet published to a registry (name/scope
-ownership is owner-gated). Requires a `zepa` binary on PATH; native
-binary assets for v2.11.19 were still being finalized when this was
-written, so build-from-source may be needed. Zepa B4 acceptance contract
-is certified; `self_hosted=false` (shipped CLI is the Rust reference).
-The AI-agent registry governs calls made through it only — it is not
-an OS sandbox; native `[permissions]` enforcement is a later increment.
+Status: v0.2.0. Requires a `zepa` binary on PATH (or pass
+`{ binary }`) — download Zepa v2.12.0 from
+https://github.com/hidecard/zepa/releases/tag/v2.12.0 or build from
+source. Honest status: the shipped CLI is still the Rust reference
+(`self_hosted=false`); full B4 evidence on the renamed code is still
+being re-earned, so no B4/full-green claim is made here. The AI-agent
+registry governs calls made through it only — it is not an OS sandbox;
+native `[permissions]` enforcement is a later increment.
 
-## Install (after publish)
+## Install
 
 ```bash
 npm install @zepalang/sdk

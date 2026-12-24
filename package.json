@@ -15,27 +15,41 @@
   },
   "files": [
     "src",
-    "README.md"
+    "docs",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
-  "homepage": "https://github.com/ZepaLang-Dev/Zepa-Docs",
+  "homepage": "https://zepalang-dev.github.io/Zepa-Docs/",
   "keywords": [
     "zepa",
     "zepalang",
     "sdk",
     "cli",
-    "diagnostics"
+    "diagnostics",
+    "ai-agent",
+    "programming-language"
   ],
   "license": "MIT",
   "main": "src/index.js",
   "name": "@zepalang/sdk",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ZepaLang-Dev/zepa-sdk-js"
+    "url": "git+https://github.com/ZepaLang-Dev/zepa-sdk-js.git"
   },
   "scripts": {
-    "test": "node --test test/sdk.test.js test/agent.test.js"
+    "test": "node --test test/sdk.test.js test/agent.test.js",
+    "prepublishOnly": "npm test"
   },
   "type": "module",
   "types": "src/index.d.ts",
-  "version": "0.2.0"
+  "version": "0.2.0",
+  "bugs": {
+    "url": "https://github.com/ZepaLang-Dev/zepa-sdk-js/issues"
+  },
+  "author": "ZepaLang-Dev",
+  "publishConfig": {
+    "access": "public"
+  }
 }
