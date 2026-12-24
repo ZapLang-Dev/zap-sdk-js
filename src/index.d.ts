@@ -26,7 +26,7 @@ export class ZepaCliError extends Error {
 }
 export function parseCheckJson(text: string): CheckResult;
 export class ZepaClient {
-  constructor(opts?: { binary?: string; timeoutMs?: number; maxOutputBytes?: number; cwd?: string });
+  constructor(opts?: { binary?: string; binaryArgs?: string[]; timeoutMs?: number; maxOutputBytes?: number; cwd?: string });
   runRaw(args: string[], opts?: { cwd?: string }): Promise<RawResult>;
   check(path?: string, opts?: { cwd?: string }): Promise<CheckResult>;
   run(file: string, args?: string[], opts?: { cwd?: string }): Promise<RawResult>;

@@ -55,8 +55,9 @@ export function parseCheckJson(text) {
 }
 
 export class ZepaClient {
-  constructor({ binary = "zepa", timeoutMs = 30000, maxOutputBytes = 8 * 1024 * 1024, cwd } = {}) {
+  constructor({ binary = "zepa", binaryArgs = [], timeoutMs = 30000, maxOutputBytes = 8 * 1024 * 1024, cwd } = {}) {
     this.binary = binary;
+    this.binaryArgs = binaryArgs;
     this.timeoutMs = timeoutMs;
     this.maxOutputBytes = maxOutputBytes;
     this.cwd = cwd;
@@ -64,7 +65,7 @@ export class ZepaClient {
 
   runRaw(args, { cwd } = {}) {
     return new Promise((resolve, reject) => {
-      const child = spawn(this.binary, args, { cwd: cwd ?? this.cwd, shell: false });
+      const child = spawn(this.binary, [...this.binaryArgs, ...args], { cwd: cwd ?? this.cwd, shell: false });
       let stdout = "";
       let stderr = "";
       let size = 0;
