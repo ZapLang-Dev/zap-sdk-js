@@ -28,7 +28,7 @@ test("usage exit 2 throws", async () => {
 });
 test("run + version + doctor", async () => {
   assert.match((await client.run("main.zp")).stdout, /hello from zepa/);
-  assert.strictEqual(await client.version(), "zepa 2.11.19");
+  assert.strictEqual(await client.version(), "zepa 2.12.0");
   assert.strictEqual((await client.doctor()).payload.ok, true);
 });
 test("parseCheckJson rejects non-JSON", () => {
